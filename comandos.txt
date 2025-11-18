@@ -1,0 +1,64 @@
+nicolas.yanez
+Senplades.2019
+
+cd /home/nicolas.yanez/
+cd /var/www/html/
+
+
+---------------------mover carpeta de archivos
+sudo mv seguimiento_sai /var/www/htm	
+
+
+---------------------remover carpeta de archivos
+sudo rm -rf seguimiento_sai
+
+---------------------Subir base de datos
+---se usa usuario creado en la db
+
+sudo mysql -u sai_seguimiento -p < sai_seguimiento.sql
+
+clave: sai_seguimiento 
+
+
+Implementar use sai_seguimiento en el script;
+
+
+sudo mysqldump sai_seguimiento > sai_seguimiento.backup.sql;
+
+---------------------falta para crear backup
+---------------------pedir instalacion de heidisql
+
+
+---------------------Entrar a mysql
+sudo mysql -u root -p
+root no tiene clave
+
+show databases
+use sai_seguimiento;
+show tables;
+
+TRUNCATE TABLE seguimiento_diario_diu;
+TRUNCATE TABLE seguimiento_diario_gero;
+
+
+<?php
+echo "datos";
+?>
+
+
+----------------------------
+sudo systemctl restart httpd
+sudo systemctl status httpd
+
+
+..
+
+
+INSERT INTO `unidades_geronto_uni` ( `uni_zona`, `uni_distrito`, `uni_cod_siimies`, `uni_nombre`, `uni_modalidad`, `uni_administracion`, `uni_hombres`, `uni_mujeres`, `uni_capacidad`, `uni_estado`) VALUES
+(1, 'DIRECCIÓN DISTRITAL 10D01 - IBARRA - MIES', 99991, 'Dejando huellas de amor', 'CENTRO GERONTOLÓGICOS RESIDENCIALES', 'CONVENIO DE COOPERACION', 0, 21, 30, 1);
+
+
+
+
+INSERT INTO `unidades_geronto_uni_detalle` (`unidet_telefono`, `unidet_nombre`, `unidet_modalidad`, `unidet_estado`) VALUES
+('0988270967', 'Patricia Hermosa ', 'CENTRO GERONTOLÓGICOS RESIDENCIALES', 1);
